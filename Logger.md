@@ -30,16 +30,14 @@ Sirius.Application.run({
 Another useful option is a `log_filters`, for get logs only from whatever class (for example BaseModel). Possible classes:
 
 ```js
-BaseModel   = 0  // all logs from models
-BindHelper  = 1  // part logs from binding
-Collection  = 2  // all logs from collections
-Observer    = 3  // part logs from binding 
-View        = 4  // from view
-RouteSystem = 5  // from routing
-ControlFlow = 6  // from routing
-Application = 7  // from application
-Redirect    = 8  // when call redirect method
-Validator   = 9  // from validators
+BaseModel     = 0
+Binding       = 1
+Collection    = 2
+View          = 3
+Routing       = 4
+Application   = 5
+Redirect      = 6 
+Validation    = 7
 ```
 
 And use as
@@ -53,3 +51,14 @@ Sirius.Application.run({
   log_filters : ['BaseModel', 'Application', 'View']
 })
 ```
+
+If you want use logger into controller actions, set it with `mix_logger_into_controller` options, (`true` by default)
+
+```coffee
+Controller = 
+  action: (params) ->
+    logger.info("start action")
+
+```
+
+
