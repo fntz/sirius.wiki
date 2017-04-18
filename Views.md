@@ -2,15 +2,17 @@ View is an important part of `Sirius`. But it have difference from "classical" V
 
 View is an wrapper around HTMLElement. And `View` need for update content, or attribute of element. 
 
-## base
+### Content
 
-## strategies
++ base
 
-## zoom
++ strategies
 
-## working with events
++ zoom
 
-## binding ~> read [Binding Section](https://github.com/fntz/sirius/wiki/Binding)  
++ working with events
+
++ binding ~> read [Binding Section](https://github.com/fntz/sirius/wiki/Binding)  
 
 
 ### How to create?
@@ -26,6 +28,7 @@ Your need pass a selector for create `View`.
 How to manipulate content or attributes. For it `Sirius` have `strategies`. And manipulation happen in two steps: 
 
 1st - get new content or attribute
+
 2nd - apply strategy. 
 
 Let's see example: 
@@ -72,7 +75,7 @@ Strategy is a 2 functions:
 Let's see example, how to wrap all results in `<strong>` element:
 
 ```coffee
-Sirius.View.register_strategy('strong',
+Sirius.View.register_strategy('strong', # <- strategy name of course 
   # select a new value
   transform: (oldvalue, newvalue) -> 
    "<strong>#{newvalue}</strong>"
