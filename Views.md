@@ -1,1 +1,171 @@
-# TODO
+View is an important part of `Sirius`. But it have difference from "classical" View of other frameworks.
+
+View is an wrapper around HTMLElement. And `View` need for update content, or attribute of element. 
+
+## base
+
+## strategies
+
+## zoom
+
+## working with events
+
+## binding ~> read [Binding Section](https://github.com/fntz/sirius/wiki/Binding)  
+
+
+### How to create?
+
+```coffee
+my_view = new Sirius.View("#my-element") 
+```
+
+Your need pass a selector for create `View`.
+
+### Strategies
+
+How to manipulate content or attributes. For it `Sirius` have `strategies`. And manipulation happen in two steps: 
+
+1st - get new content or attribute
+2nd - apply strategy. 
+
+Let's see example: 
+
+```coffee
+my_view.render("new-content") # <- 1st step
+.swap()                      # <- 2nd step
+
+# as a result (html)
+<div id="my-element">new content</div> 
+```
+
+For attribute the same, but pass argument of attribute in `strategy` method:
+
+```coffee
+my_view.render("new-content") # <- 1st step
+.swap('class')               # <- 2nd step, pass `class`
+
+# result:
+
+<div id="my-element" class="new-content"></div> 
+
+```
+
+At the current moment `Sirius` have support of 
+
+`swap` - replace content or attribute 
+
+`clear` - clear content or attribute
+
+`append`  
+
+`prepend`
+
+
+### How to define own strategy?
+
+Strategy is a 2 functions:
+
+1st - `transform`, deal with old and new value
+
+2nd - `render` - low level method, which manipulate html elements
+
+Let's see example, how to wrap all results in `<strong>` element:
+
+```coffee
+Sirius.View.register_strategy('strong',
+  # select a new value
+  transform: (oldvalue, newvalue) -> 
+   "<strong>#{newvalue}</strong>"
+
+  # adapter - adapter for your application
+  # element - selector of element 
+  # result - result of `render` function
+  # attribute - attribute for wrap, by default it's 'text', but possible 'class', 'id' or any html attribute
+  render: (adapter, element, result, attribute) ->
+    if attribute == 'text' # call only for 'text' 
+      adapter.get(element).innerHTML = result
+    else
+      throw new Error("'strong' strategy works only for 'text' attribute" 
+)
+
+# and usage
+my_view.render("example").strong() 
+
+# html
+
+<div id="my-element"><strong>example</strong></div>
+```
+
+Nothing complicated. 
+
+### How to quick change of transformation result
+
+Pass second argument for `Sirius.View`, this transform function: 
+
+```coffee
+my_view = new Sirius.View("#my-element", (txt) -> "#{txt}!!!")
+
+# call
+my_view.render("example").swap() 
+
+# result =>
+
+<div id="my-element">example!!!</div>
+
+```
+
+### Zooming
+
+As you can see, that work with root element is easy, but if you want to change inner element? For this `Sirius.View` have `zoom` method
+
+```coffee
+
+
+<div id="my-element">
+  <p>blablabla</p>
+  <p>blablabla</p>
+  <p>blablabla</p>
+</div>
+
+my_view.zoom("p").render("new content").swap()
+
+# result => 
+
+<div id="my-element">
+  <p>new content</p>
+  <p>new content</p>
+  <p>new content</p>
+</div>
+```
+
+### Working with events
+
+Use `on` method.
+
+```coffee
+# selector - element for event,
+# event_name - browser event (click, keypress, etc...)
+# custom_event_name - generated when event_name occurs
+# params - additional params for custom_event_name
+on(selector, event_name, custom_event_name, params...)
+``` 
+
+Example:
+
+```coffee
+# simple
+my_view.on('p', 'click', (ev) -> console.log("click"))
+
+# with custom_event_name
+
+my_view.on('p', 'click', 'p:click', "param1", "param2", "param3")
+
+# somewhere in application, function which handle 'p:click'
+
+p_click_handler: (custom_event, event, p1, p2, p3) -> 
+  # custom_event -> n.Event {type: "p:click", timeStamp: 1492544540463
+  # event        -> n.Event {originalEvent: MouseEvent, type: "click", timeStamp: 1249
+  console.log("click")
+
+```
+
