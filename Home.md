@@ -46,7 +46,7 @@ Collection parametrized by model type, subscribe on any changes in collection, i
 
 ## 9. Forgot about html code, write only javascript or coffee code. Forgot about horror like `<div ng-directive='bla-bla'></div>`
 
-## 10. Forgot about events in models, this is bad style, `Sirius` has a obvious architecture
+## 10. Forgot about events in models, this is bad style, `Sirius` has an obvious architecture
 
 ## 11. Forgot about different type of controllers, controller is just a function, (or object with functions) not different controllers for Object, Array or something like it.
 
