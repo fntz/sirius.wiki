@@ -1,6 +1,6 @@
 # Sirius is a modern javascript framework for client side.
 
-Sirius have full support for next browsers: IE9+, Firefox, Opera 12+, and Chrome\Chromium.
+Sirius has full support for next browsers: IE9+, Firefox, Opera 12+, and Chrome\Chromium.
 
 What makes Sirius the best web framework?
 
@@ -10,7 +10,7 @@ Let's see all feature one by one.
 
 ## 1. MVC pattern
 
-Sirius have a power model support (if you work with ActiveRecord from Rails you appreciate)
+Sirius has a power model support (if you work with ActiveRecord from Rails you appreciate)
 
 MVC pattern great for client side (and server side the same) because we work with backend through ajax or websocket. Dataflow:
 
@@ -28,7 +28,7 @@ I think the best part of Sirius, it's a universally routing, not only for change
 
 ## 4. Power models
 
-Models have relations, serialization, and great validators. You might create own validator it simple.
+Models has relations, serialization, and great validators. You might create own validator it simple.
 
 ## 5. Adapters for jQuery or Prototype and Vanilla.js.
 
@@ -46,7 +46,7 @@ Collection parametrized by model type, subscribe on any changes in collection, i
 
 ## 9. Not need write html code, write only javascript or coffee code. Forgout about horror like `<div ng-directive='bla-bla'></div>`
 
-## 10. Forgot about events in models, this is bad style, `Sirius` have a obvious architecture
+## 10. Forgot about events in models, this is bad style, `Sirius` has a obvious architecture
 
 ## 11. Forgot about different type of controllers, controller is just a function, (or object with functions) not different controllers for Object, Array or something like it.
 
