@@ -24,7 +24,7 @@ All changes in view reflected in the model, and vice versa. Sirius support bindi
 
 ## 3. Routing
 
-I think the best part of Sirius, it's a universally routing, not only for changes in url, but also for mouse or key event, and for custom javascript events of course.
+I think the best part of Sirius, it's a universally routing, not only for changes in url, but also for mouse or key event, and for custom javascript events of course, and scheduler job.
 
 ## 4. Power models
 
