@@ -44,7 +44,7 @@ Select you favorite javascript template library and use.
 
 Collection parametrized by model type, subscribe on any changes in collection, indexes for quick search by field name. 
 
-## 9. Not need write html code, write only javascript or coffee code. Forgout about horror like `<div ng-directive='bla-bla'></div>`
+## 9. Forgot about html code, write only javascript or coffee code. Forgot about horror like `<div ng-directive='bla-bla'></div>`
 
 ## 10. Forgot about events in models, this is bad style, `Sirius` has a obvious architecture
 
