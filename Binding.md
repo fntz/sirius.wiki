@@ -11,6 +11,8 @@ In `Sirius` you can define binding between
 
 4. view to function 
 
+5. model to function
+
 Yep, you can write more code for binding definition, but it's take a profit, it's good for testing and support.
 
 Before start: 
@@ -168,6 +170,20 @@ result is a complex object with event specific information, but usually it conta
 
 `attribute` - if changes occurred in html attributes
 
+
+### model to function
+
+```coffee
+
+model = new MyModel()
+transformer = Sirius.Transformer.draw(['title'])
+func = (attribute, new_value) ->
+  console.log(attribute) # =>  model attribute: 'title' for us
+  console.log(new_value) # => new value for model attribute
+
+mode.bind(func, transformer) 
+
+```
 
 This is all about `Sirius` binding.
 
