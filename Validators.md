@@ -1,6 +1,6 @@
 ### Base
 
-If you work with Rails, you should know about `validates` [method](http://guides.rubyonrails.org/active_record_validations.html)
+If you did work with Rails, you should know about `validates` [method](http://guides.rubyonrails.org/active_record_validations.html)
 
 Sirius have the same concept for validate models. 
 
