@@ -135,11 +135,36 @@ model.title() # => your input
 ```coffee
 # html
 
-
+# view1 
 <div id="element">
   <p></p>
 </div>
+
+# view2
+<div id="my-input">
+  <input type="text" />
+</div>
+
+view1 = new Sirius.View("#element")
+view2 = new Sirius.View("#my-input")
+
+transformer = Sirius.Transformer.draw({
+  to: [{
+    from: 'input'
+    selector: 'p'
+    via: (new_value, selector, view, attribute) ->
+      view.zoom(selector).render(new_value).swap(attribute) 
+  }]
+})
+
+view2.bind(vew1, transformer)
+
 ```
+
+For `view` to `view` we need element where event will be occurred (`#my-element input`) and output for events `#element p`).
+
+via take the same arguments as in `view` to `model`, where all arguments for `view1` (output).
+
 
 ### view to function
 
