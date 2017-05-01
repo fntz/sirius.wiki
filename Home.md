@@ -12,7 +12,7 @@ Let's see all feature one by one.
 
 Sirius has a power model support (if you work with ActiveRecord from Rails you appreciate)
 
-MVC pattern great for client side (and server side the same) because we work with backend through ajax or websocket. Dataflow:
+MVC pattern great for client side (and server side the same) because we work with backend through ajax or websockets or another protocol (it does not matter) Dataflow:
 
 ```
 some event => routing => client side controller => ajax|websockets request => backend => response => client side controller => view 
