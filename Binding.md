@@ -13,7 +13,94 @@ In `Sirius` you can define binding between
 
 Yep, you can write more code for binding definition, but it's take a profit, it's good for testing and support.
 
+Before start: 
+
+1. All binding draw with `transformer` (= View-Model).
+
+2. Models have attributes (user defined properties, like `id`, `title`, and `Sirius`-defined for errors: `error.id.presence`)
+
+3. Views have html-selectors: `.my-class`, `input[type='text']`, `input[name='title']`, etc... 
+
+
+### model to view
+
+
+```coffee
+# html
+
+<div id="element">
+  <p></p>
+</div>
+
+model = new MyModel() # [id, title]
+view = new Sirius.View("#element")
+
+transformer = Sirius.Transformer.draw({
+  "title": {
+    to: 'p'
+    attr: 'text'
+    via: (new_value, selector, view, attribute) -> 
+      view.zoom(selector).render(new_value).swap(attribute)
+  }
+})
+
+model.bind(view, transformer) 
+
+# and then in application:
+
+model.title("new title") 
+
+# and new html
+
+<div id="element">
+  <p>new title</p>
+</div>
+
+```
+
+As you can see binding definition: 'from model attribute' to 'view selector' via `via transformer`. You do not need to define `via`, because in this example it's default method from `ToViewTransformer`. But of course you might define own method with application-specific logic.
+
+`via` take a set of arguments:
+
+`new_value` - it's value of `MyModel.title`
+
+`selector` - `p` in our example
+
+`view` - actual view
+
+`attribute` - what is changed? `text` by default, but you can define `class`.
+
+in more simplify view:
+
+```coffee
+transformer = Sirius.Transformer.draw({
+  "title": {
+    to: 'p'
+  }
+})
+```
+
+#### model to view: errors
+
+The same as for model attributes, but instead of attribute define path to validator: `erorrs.{attribute}.{validator-name}` -> `errors.id.presence`
+
+```coffee
+transformer = Sirius.Transformer.draw({
+  "errors.id.presence": {
+    to: 'p'
+  }
+})
+```
+
+### 
+
+  
+
+
 
  
+
+
+
 
 
