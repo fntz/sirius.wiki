@@ -1,5 +1,5 @@
 Of course for MVVM important define binding between model and view, and vice versa.
-But it's very hard in aspect of javascript. Some from frameworks do available create binding in html code, i think it's bad style, and `Sirius` avoids this style. 
+But it's very hard in aspect of javascript. Some from frameworks do available create binding in html code, i think it's bad style, and `Sirius` avoids this. 
 
 In `Sirius` you can define binding between 
 
@@ -58,7 +58,7 @@ model.title("new title")
 
 ```
 
-As you can see binding definition: 'from model attribute' to 'view selector' via `via transformer`. You do not need to define `via`, because in this example it's default method from `ToViewTransformer`. But of course you might define own method with application-specific logic.
+As you can see binding definition: `from model attribute` to `view selector` via `via transformer`. You do not need to define `via`, because in this example it's default method from `ToViewTransformer`. But of course you might define own method with application-specific logic.
 
 `via` take a set of arguments:
 
@@ -68,7 +68,7 @@ As you can see binding definition: 'from model attribute' to 'view selector' via
 
 `view` - actual view
 
-`attribute` - what is changed? `text` by default, but you can define `class`.
+`attribute` - what is changed? `text` by default, but you can define `class`, or something else
 
 in more simplify view:
 
@@ -92,7 +92,85 @@ transformer = Sirius.Transformer.draw({
 })
 ```
 
-### 
+### view to model
+
+```coffee
+# html
+<div id="my-input">
+  <input type="text" />
+</div>
+
+model = new MyModel() 
+view = new Sirius.View("#my-input")
+transformer = Sirius.Transformer.draw({
+  "input": {
+    to: 'title'
+    from: 'text'
+    via: (new_value, view, selector, from, event_target) ->
+      new_value
+  }
+})
+
+# and then fill input, and check
+
+model.title() # => your input
+```
+
+`via` take the next arguments:
+
+`new_value` - actual user input, or another changes in element
+
+`view` - `Siris.View` (in our example for `#my-element`)
+
+`selector` - `input`, where events occurred
+
+`from` - `text` or another html attribute (like: `class`), which changed
+
+`event_target` - any action on html element generate event, this is a `event.target` in our example it `input[type='text']`
+
+### view to view
+
+```coffee
+# html
+
+
+<div id="element">
+  <p></p>
+</div>
+```
+
+### view to function
+
+```coffee
+view = new Sirius.View("#my-input")
+transformer = Sirius.Transformer.draw({
+ "input[type='text']": {
+   "from": 'text'
+  }
+})
+
+func = function(result, view) -> 
+  console.log(result.text)
+
+view.bind(func, transformer)
+
+```
+
+As you can see function take a two arguments: `result` and `view`, 
+
+result is a complex object with event specific information, but usually it contain `text` info,
+
+`element` - where event was occurred
+
+`from` - `element` selector, for us -> `#my-element input`
+
+`original` - user defined selector (in our example it's `input`)
+
+`attribute` - if changes occurred in html attributes
+
+
+This is all about `Sirius` binding.
+
 
   
 
