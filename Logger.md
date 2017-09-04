@@ -6,7 +6,7 @@ All actions which occur in `Sirius` (create indexes, binding, etc) logged.
 For example, on application start (TodoMVC)
 
 ```coffee
-INFO: [APPLICATION] Logger enabled? true
+INFO: [APPLICATION] Logger is enabled? true
 INFO: [APPLICATION] Log filters: BaseModel,Binding,Collection,View,Routing,Application,Redirect,Validation,Transformer
 INFO: [APPLICATION] Adapter: JQueryAdapter
 ```
