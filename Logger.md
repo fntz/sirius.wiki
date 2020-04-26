@@ -15,8 +15,6 @@ INFO: [APPLICATION] Adapter: JQueryAdapter
 1. `enable_logging` - enable or disable logs
 2. `log_to` - method for writing all messages in application
 3. `minimum_log_level` - by default is `debug`
-4. `mix_logger_into_controller` - makes available `logger` inside controller actions
-
 
 For enable logging use `enable_logging` option.
 
@@ -24,14 +22,14 @@ For enable logging use `enable_logging` option.
 Sirius.Application.run({enable_logging: true})
 ```
 
-By default `Sirius` write all logs with `console.log` method. You can redefine this:
+By default `Sirius` writes all logs with `console.log` method. You can redefine this:
 
 ```js
 
 // log levels: DEBUG, INFO, WARN, ERROR
 
 my_logger = function(log_level, log_source, message) {
-  if (log_source == "abc")
+  if (log_source == "MyController" && log_level == "ERROR")
     ajax.send(message); // send on server all ERROR logs
 }
 
@@ -41,15 +39,13 @@ Sirius.Application.run({
 
 ```
 
-If you want to use logger into controller actions, set `mix_logger_into_controller` options, (`true` by default)
+If you want to use logger into controller actions:
 
 ```coffee
 Controller = 
+  logger: Sirius.Application.get_logger("Controller")
   action: (params) ->
-    logger.info("start action")
-
-Sirius.Application.run
-    mix_logger_into_controller: true
+    @logger.info("start action")
 
 ```
 
