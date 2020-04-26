@@ -2,7 +2,7 @@ Models represent your data from server or from client.
 
 All your models should be inherit from `Sirius.BaseModel` class.
 
-`Sirius.BaseModel` contain a set of useful properties and methods for comfortable work with data.
+`Sirius.BaseModel` contains a set of useful properties and methods for comfortable work with data.
 
 `attrs` - model properties, for every property `Sirius` will be generate setter and getter.
 
@@ -24,7 +24,8 @@ post.title() # => another title
 
 ```
 
-`skip` - ignore extra keys, when create model, by default is `false`
+`skip` - ignore extra keys, when create model, by default is `false`. That is useful for serialization. When your 
+model does not match with backend response object (more fields for example)
 
 ```coffee
 class MyModel extends Sirius.BaseModel
@@ -41,7 +42,7 @@ new MyModel1(obj)  # => ok
  
 ```
 
-`guid_for` - generate guid for attribute
+`guid_for` - generate guid for an attribute
 
 ```coffee
 class Post extends Sirius.BaseModel
@@ -53,7 +54,7 @@ post.id() # => 75b659d2-a40d-dd41-9335-81473e1c5a8d
 
 ``` 
 
-`validate` - define validators for model
+`validate` - define validators for attributes in a model
 
 ```coffee
 class Post extends Sirius.BaseModel
@@ -78,7 +79,7 @@ class Post extends Sirius.BaseModel
 
 ```
 
-`comp` - define computed fields, it's possible use computed fields in `validate`
+`comp` - define computed fields, computed fields are available in `validate` too.
 
 ```coffee
 class MyModel extends Sirius.BaseModel
@@ -104,9 +105,9 @@ my_model.sum()  # => john doe j.doe
 
 ### methods
 
-`get_attributes` - return array of attributes for model
+`get_attributes` - return array of attributes for a model
 
-`reset` - reset model in initial state
+`reset` - reset attributes to nulls
 
 `is_valid` - check that model is valid for save or update
 
@@ -135,9 +136,18 @@ class Post extends Sirius.BaseModel
 
 `clone` - clone current model
 
-`bind` - define binding with `Sirius.View` or `function`, see [binding page](https://github.com/fntz/sirius/wiki/Binding)
+`set_error` - set error to attribute validator
 
-`pipe` - alias for `bind`
+```coffee
+model.set_error("id.presence", "some error") 
+```
+
+`get_error(attr = null)` - get all errors, or exactly error for attribute
+
+```coffee
+model.get_error("id") # ["some error"]
+``` 
+
 
 `@register_validator` - add new validator for models, see [validators page](https://github.com/fntz/sirius/wiki/Validators) 
 
