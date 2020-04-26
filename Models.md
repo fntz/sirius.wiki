@@ -109,7 +109,7 @@ my_model.sum()  # => john doe j.doe
 
 `reset` - reset attributes to nulls
 
-`is_valid` - check that model is valid for save or update
+`is_valid(attr = null)` - check that model is valid for save or update or attribute in model is valid
 
 `save` - return `true` if model is valid, otherwise return `false`
 
