@@ -1,6 +1,6 @@
-Persistence layer of `Sirius`.
+The persistence layer of `Sirius`.
 
-Instead of manipulate plain arrays, use `Sirius.Collection` for save models. 
+Instead of manipulating plain arrays, use `Sirius.Collection` for saving models. 
 
 Features:
 
@@ -44,7 +44,7 @@ TodoList.clear()
 
 ### parameterization
 
-Always when we create new collection, we must pass base class (child of `Sirius.BaseModel`) for parameterization. And then if we try to add another class:
+Always when we create a new collection, we must pass the base class (child of `Sirius.BaseModel`) for parameterization. And then if we try to add another class:
 
 ```coffee
 TodoList.add(123)
@@ -71,7 +71,7 @@ TodoList.all()   # => return array of elements
 ```
 
 
-#### find model by key and value
+#### find a model by key and value
 
 ```coffee
 
@@ -135,7 +135,7 @@ For quick access, use indexes.
 
 ```coffee
 
-# create collection with `id` and `name` indexes
+# create a collection with `id` and `name` indexes
 TodoList = new Sirius.Collection(Task, {index: ['id', 'name']} 
 ```
 
@@ -150,25 +150,3 @@ TodoList.subscribe('add', (task) -> ...your code... )
 TodoList.subscribe('remove', (task) -> ...your code... )
 ```
 
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
