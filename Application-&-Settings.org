@@ -18,8 +18,6 @@ default_log_function: (level, log_source, message) ->
 
 =adapter= - default application adapter, default is `VanillaJsAdapter`
 
-=running= - [internal], true when an application already running, default: `false`
-
 =route= - user defined routing, default: `{}`, [see](https://github.com/fntz/sirius/wiki/Controllers-and-Routing) 
 
 =start= - root url for an application, default is `false`. Sirius will redirect to the `start` url by self.
