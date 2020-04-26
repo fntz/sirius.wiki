@@ -1,10 +1,10 @@
-Models represent your data from server or from client.
+Models represent your data from a server or from a client.
 
-All your models should be inherit from `Sirius.BaseModel` class.
+All your models should be inherited from `Sirius.BaseModel` class.
 
 `Sirius.BaseModel` contains a set of useful properties and methods for comfortable work with data.
 
-`attrs` - model properties, for every property `Sirius` will be generate setter and getter.
+`attrs` - model properties, for every property `Sirius` will be generated setter and getter.
 
 ```coffee
 class Post extends Sirius.BaseModel
@@ -24,8 +24,8 @@ post.title() # => another title
 
 ```
 
-`skip` - ignore extra keys, when create model, by default is `false`. That is useful for serialization. When your 
-model does not match with backend response object (more fields for example)
+`skip` - ignore extra keys, when creating a model, by default is `false`. That is useful for serialization. When your 
+the model does not match with backend response object (more fields for example)
 
 ```coffee
 class MyModel extends Sirius.BaseModel
@@ -105,7 +105,7 @@ my_model.sum()  # => john doe j.doe
 
 ### methods
 
-`get_attributes` - return array of attributes for a model
+`get_attributes` - return an array of attributes for a model
 
 `reset` - reset attributes to nulls
 
@@ -117,7 +117,7 @@ my_model.sum()  # => john doe j.doe
 
 `to_object` - convert model to javascript object
 
-`@from_json` - convert json to model
+`@from_json` - convert JSON to model
 
 ```coffee
 json = ...
@@ -125,7 +125,7 @@ json = ...
 Post.from_json(json) # => post model
 ``` 
 
-`compare` - compare two models, you need redefine this method in your model
+`compare` - compare two models, you need to redefine this method in your model
 
 ```coffee
 class Post extends Sirius.BaseModel
