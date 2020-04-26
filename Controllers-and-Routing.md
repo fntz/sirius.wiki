@@ -24,11 +24,11 @@ And first all about `route-part`
 
 ### routing
 
-The `main` method of application. From routing usually starts all flows in application. Route is an event in browser, like a `click`. Route is an timer, like a `setTimeout`. Route is an url change.
+The `main` method of application. From routing usually starts all flows in the application. A route is an event in a browser, like a `click`. The route is a timer, like a `setTimeout`. The route is an URL change.
 
 ### event routing
 
-Any event may be a part of route: 
+Any event may be a part of the route: 
 
 ```coffee
 click #my-element  
@@ -36,7 +36,7 @@ keyup body
 dblclick .my-button 
 click li input[type='text']
 ```
-As you can see, common rule for event routing is: first event name, second element selector (class, id, or tag).
+As you can see, a common rule for event routing is the first event name, second element selector (class, id, or tag).
 
 ```coffee
 "click: #my-element"
@@ -84,10 +84,10 @@ Examples:
 ```coffee
 every 1m - run action every 1 minute
 once 1m - run with timeout 1 minute
-every 1m 10s - run action every 10 seconds, before first run wait 1 minute
+every 1m 10s - run action every 10 seconds, before the first run wait 1 minute
 ``` 
 
-### url changes
+### URL changes
 
 Url changes are of two kinds. 
 
@@ -110,7 +110,7 @@ This is all about routing.
 
 ### controllers
 
-Controller in `Sirius` is function or object with functions.
+A controller in `Sirius` is function or object with functions.
 
 ```coffee
 "click button": (ev) -> 
@@ -146,7 +146,7 @@ MyController =
         
 ```
 
-And now, `my_actions` will be called, only if `my_guard_method` return true, otherwise method will be ignored.
+And now, `my_actions` will be called, only if `my_guard_method` return true, otherwise, the method will be ignored.
 
 
 ### around filters
@@ -157,7 +157,7 @@ If you want to call some callback before action or after, use around filters
 "click button": {controller: MyController, action: "my_action", before: "run_before", after: "run_after"}
 ```
 
-And now, before `my_action` and after `my_action`, `Sirius` will be call around filters
+And now, before `my_action` and after `my_action`, `Sirius` will be called around filters
 
 Control flow: `click -> run_before -> my_action -> run_after`
 
@@ -176,11 +176,11 @@ MyController =
     console.log(name)  # => example
 ```
 
-On click event, all necessary information will be passed to controller action. 
+On click event, all necessary information will be passed to a controller action. 
  
 ### wrappers
 
-Loggers, or another helped methods (ajax, conversion), always used in controllers. How to easy share it between controllers? 
+Loggers, or another helped methods (ajax, conversion), always used in controllers. How to easily share it between controllers? 
 
 ```coffee
 ControllerWrapper = 
@@ -210,7 +210,6 @@ MyController =
 
  
  
-
 
 
 
