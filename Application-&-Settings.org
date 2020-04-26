@@ -20,7 +20,7 @@ default_log_function: (level, log_source, message) ->
 
 =route= - user defined routing, default: `{}`, [see](https://github.com/fntz/sirius/wiki/Controllers-and-Routing) 
 
-=start= - root url for an application, default is `false`. Sirius will redirect to the `start` url by self.
+=start= - root URL for an application, default is `false`. Sirius will redirect to the `start` URL by self.
 
 =controller_wrapper= - shared methods for your controllers, default: `{redirect: Sirius.redirect}`, see [Controllers page](https://github.com/fntz/sirius/wiki/Controllers-and-Routing)
 
