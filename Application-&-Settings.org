@@ -1,11 +1,12 @@
 
 # Settings
 
-`enable_logging` - disable or enables logs, default: `false`
+=enable_logging= - disable or enables logs, default: =false=
 
-`minimum_log_level` - minimum level of loggin in an application, default is: `debug`
+=minimum_log_level= - minimum level of loggin in an application, default is: =debug=
 
-`log_to` - custom logger, how to write logs in an application. default is:
+=log_to= - custom logger, how to write logs in an application. default is:
+
 ```coffee
 default_log_function: (level, log_source, message) ->
   if console && console.log
@@ -13,19 +14,19 @@ default_log_function: (level, log_source, message) ->
   else
     alert "Not supported `console`. You should define own `logger` function for a Sirius.Application"
 
-```   
+```
 
-`adapter` - default application adapter, default is `VanillaJsAdapter`
+=adapter= - default application adapter, default is `VanillaJsAdapter`
 
-`running` - [internal], true when an application already running, default: `false`
+=running= - [internal], true when an application already running, default: `false`
 
-`route` - user defined routing, default: `{}`, [see](https://github.com/fntz/sirius/wiki/Controllers-and-Routing) 
+=route= - user defined routing, default: `{}`, [see](https://github.com/fntz/sirius/wiki/Controllers-and-Routing) 
 
-`start` - root url for an application, default is `false`. Sirius will redirect to the `start` url by self.
+=start= - root url for an application, default is `false`. Sirius will redirect to the `start` url by self.
 
-`controller_wrapper` - shared methods for your controllers, default: `{redirect: Sirius.redirect}`, see [Controllers page](https://github.com/fntz/sirius/wiki/Controllers-and-Routing)
+=controller_wrapper= - shared methods for your controllers, default: `{redirect: Sirius.redirect}`, see [Controllers page](https://github.com/fntz/sirius/wiki/Controllers-and-Routing)
 
-`ignore_not_matched_urls` - default `true`, 
+=ignore_not_matched_urls= - default `true`, 
   when true, on click will be redirect to url, 
   when false, generate 'application:404' event
 
@@ -40,16 +41,16 @@ Sirius.Application.run
   settings
 ```
 
-## Useful methods
+**  Useful methods
 
-### get current adapter:
+*** get current adapter:
 
 ```coffee
 Sirius.Application.get_adapter().and_then (adapter) -> 
   
 ```
 
-### get logger
+*** get logger
 
 ```coffee
 logger = Sirius.Application.get_logger("MyController")
