@@ -1,6 +1,6 @@
-View is an important part of `Sirius`. But it has difference from "classical" View of other frameworks.
+The View is an important part of `Sirius`. But it has a difference from the "classical" View of other frameworks.
 
-View is an wrapper around HTMLElement. And `View` need for updating content, or attribute of element. 
+The View is a wrapper around HTMLElement. And `View` need for updating content, or attribute of an element. 
 
 ### Content
 
@@ -25,11 +25,11 @@ You need to pass a selector for creating `View`.
 
 ### Strategies
 
-Describe how to manipulate content or attributes. For it `Sirius` has `strategies`. And manipulation happen in two steps: 
+Describe how to manipulate content or attributes. For it `Sirius` has `strategies`. And manipulation happens in two steps: 
 
 1st - get new content or attribute
 
-2nd - apply strategy. 
+2nd - apply the strategy. 
 
 Let's see the next example: 
 
@@ -53,7 +53,7 @@ my_view.render("new-content") # <- 1st step
 
 ```
 
-At the current moment `Sirius` has support of 
+At the current moment, `Sirius` has the support of 
 
 `swap` - replace content or attribute 
 
@@ -66,11 +66,11 @@ At the current moment `Sirius` has support of
 
 ### How to define own strategy?
 
-Strategy is an object of 2 functions:
+A strategy is an object of 2 functions:
 
 1st - `transform`, deal with old and new value
 
-2nd - `render` - low level method, which manipulate html elements
+2nd - `render` - low-level method, which manipulate HTML elements
 
 Let's see example, how to wrap all results in `<strong>` element:
 
@@ -119,7 +119,7 @@ my_view.render("example").swap()
 
 ### Zooming
 
-As you can see, that work with root element is easy, but if you want to change inner element? For this `Sirius.View` has the `zoom` method
+As you can see, that work with the root element is easy, but if you want to change the inner element? For this `Sirius.View` has the `zoom` method
 
 ```coffee
 
@@ -163,7 +163,7 @@ my_view.on('p', 'click', (ev) -> console.log("click"))
 
 my_view.on('p', 'click', 'p:click', "param1", "param2", "param3")
 
-# somewhere in application, function which handle 'p:click'
+# somewhere in application, function which handles 'p:click'
 
 p_click_handler: (custom_event, event, p1, p2, p3) -> 
   # custom_event -> n.Event {type: "p:click", timeStamp: 1492544540463
