@@ -1,6 +1,6 @@
-View is an important part of `Sirius`. But it have difference from "classical" View of other frameworks.
+View is an important part of `Sirius`. But it has difference from "classical" View of other frameworks.
 
-View is an wrapper around HTMLElement. And `View` need for update content, or attribute of element. 
+View is an wrapper around HTMLElement. And `View` need for updating content, or attribute of element. 
 
 ### Content
 
@@ -21,31 +21,31 @@ View is an wrapper around HTMLElement. And `View` need for update content, or at
 my_view = new Sirius.View("#my-element") 
 ```
 
-Your need pass a selector for create `View`.
+You need to pass a selector for creating `View`.
 
 ### Strategies
 
-How to manipulate content or attributes. For it `Sirius` have `strategies`. And manipulation happen in two steps: 
+Describe how to manipulate content or attributes. For it `Sirius` has `strategies`. And manipulation happen in two steps: 
 
 1st - get new content or attribute
 
 2nd - apply strategy. 
 
-Let's see example: 
+Let's see the next example: 
 
 ```coffee
 my_view.render("new-content") # <- 1st step
-.swap()                      # <- 2nd step
+.swap()                       # <- 2nd step
 
 # as a result (html)
 <div id="my-element">new content</div> 
 ```
 
-For attribute the same, but pass argument of attribute in `strategy` method:
+For attribute that is the same, but pass argument of attribute in `strategy` method:
 
 ```coffee
 my_view.render("new-content") # <- 1st step
-.swap('class')               # <- 2nd step, pass `class`
+.swap('class')                # <- 2nd step, pass `class`
 
 # result:
 
@@ -53,20 +53,20 @@ my_view.render("new-content") # <- 1st step
 
 ```
 
-At the current moment `Sirius` have support of 
+At the current moment `Sirius` has support of 
 
 `swap` - replace content or attribute 
 
 `clear` - clear content or attribute
 
-`append`  
-
-`prepend`
+`append` - add content to the end
+ 
+`prepend` - add content to the start
 
 
 ### How to define own strategy?
 
-Strategy is a 2 functions:
+Strategy is an object of 2 functions:
 
 1st - `transform`, deal with old and new value
 
@@ -80,15 +80,15 @@ Sirius.View.register_strategy('strong', # <- strategy name of course
   transform: (oldvalue, newvalue) -> 
    "<strong>#{newvalue}</strong>"
 
-  # adapter - adapter for your application
-  # element - selector of element 
-  # result - result of `render` function
+  # adapter - current adapter in the application
+  # element - selector of the element 
+  # result - the result of `render` function
   # attribute - attribute for wrap, by default it's 'text', but possible 'class', 'id' or any html attribute
   render: (adapter, element, result, attribute) ->
     if attribute == 'text' # call only for 'text' 
       adapter.get(element).innerHTML = result
     else
-      throw new Error("'strong' strategy works only for 'text' attribute" 
+      throw new Error("'strong' strategy works only for 'text' attributes" 
 )
 
 # and usage
@@ -103,7 +103,7 @@ Nothing complicated.
 
 ### How to quick change of transformation result
 
-Pass second argument for `Sirius.View`, this transform function: 
+Pass second argument for `Sirius.View`, a transform function: 
 
 ```coffee
 my_view = new Sirius.View("#my-element", (txt) -> "#{txt}!!!")
@@ -119,7 +119,7 @@ my_view.render("example").swap()
 
 ### Zooming
 
-As you can see, that work with root element is easy, but if you want to change inner element? For this `Sirius.View` have `zoom` method
+As you can see, that work with root element is easy, but if you want to change inner element? For this `Sirius.View` has the `zoom` method
 
 ```coffee
 
