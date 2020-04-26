@@ -1,13 +1,5 @@
 # Sirius is a modern javascript framework for client side.
 
-Sirius has full support for the next browsers: IE9+, Firefox, Opera 12+, and Chrome\Chromium.
-
-What makes Sirius the best web framework?
-
-That is simplicity for development and power model of core. 
-
-Let's see all feature one by one.
-
 ## 1. MVC pattern
 
 Sirius has a power model support (if you worked with `ActiveRecord` from `Rails` you appreciate)
