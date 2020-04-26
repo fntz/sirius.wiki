@@ -1,12 +1,12 @@
 ### Base
 
-If you did work with Rails, you should know about `validates` [method](http://guides.rubyonrails.org/active_record_validations.html)
+If you worked with Rails, you should know about `validates` [method](http://guides.rubyonrails.org/active_record_validations.html)
 
-Sirius have the same concept for validate models. 
+Sirius has the same concept for validating models. 
 
-All Validators classes in Sirius extend base class: [`Sirius.Validator`](https://github.com/fntz/sirius/blob/master/src/validators.coffee#L7) and have one property (`@msg`) and one method `validate(value, attr)` if `validate` return `false` just set `@msg` with error.
+All Validators classes in Sirius extend base class: [`Sirius.Validator`](https://github.com/fntz/sirius/blob/master/src/validators.coffee#L7) and have one property (`@msg`) and one method `validate(value, attr)` if `validate` return `false` just set `@msg` with an error.
 
-Sirius in the current moment have the next validators:
+Sirius in the current moment has the next validators:
 
 + length
 + exclusion
@@ -17,7 +17,7 @@ Sirius in the current moment have the next validators:
 
 ### How to use 
 
-See this example
+See the example
 
 ```coffee
 class Model extends Sirius.BaseModel
