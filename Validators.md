@@ -50,7 +50,7 @@ class Model extends Sirius.BaseModel
 
 ### How to define own
 
-First of all you need define validator class:
+First of all you need to define own validator class:
 
 ```coffee
 class UrlValidator extends Sirius.Validator
@@ -70,12 +70,13 @@ and then register it:
 Sirius.BaseModel.register_validator("url_validator", UrlValidator)
 ```
 
-In model:
+In a model:
 
 ```coffee
-class Model
-  @attr: ["url"]
+class Model extends Sirius.BaseModel
+  @attrs: ["url"]
   @validate:
-    url: url_validator : true
+    url: 
+      url_validator : true
 ```
 
