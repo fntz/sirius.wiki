@@ -130,7 +130,71 @@ Sirius.Materializer.build(view1, view2)
 
 ```
 
+### View to Function
 
+```html
+<div id="view2function">
+    <input name="model-name" />
+</div>
+```
+
+```coffee
+Sirius.Materializer.build(view)
+  .field((v) -> v.zoom("input[name='model-name']"))
+  .to((changes) -> console.log(changes.text))                  # just for printing
+.run()  
+```
+
+### Model to Function
+
+```coffee
+Sirius.Materializer.build(model)
+.field((b) -> b.name)
+.to((value) -> console.log("=====> #{value}"))
+.field((b) -> b.errors.all)
+.to((value) -> console.log("=====> error: #{value}"))
+.run()
+```
+
+if we change the name of our model, we will see in the console:
+
+```
+INFO [LengthValidator]: LengthValidator: start validate 'asd123'
+DEBUG [MyModel]: Validate: 'MyModel.name = asd123' with 'length' validator, valid?: 'true'
+=====> error: Required length in range [0..Infinity], given: 2
+```
+
+or 
+```
+DEBUG [MyModel]: [MyModel] set: 'asd123' to 'name'
+=====> asd123
+```
+
+### More about Changes
+
+We have three options of changes: from the text (like in textarea, input), from checked/selected, or from changes in attributes of an element. Sirius has supported in a materialization: 
+
+```coffee
+
+# text:
+{text, from, target}
+
+{text, attribute, from, target}
+
+{state, from, target}
+``` 
+
+`state` is always boolean value
+
+`attribute` is an attribute of an element, like class/data, etc...
+
+`text` is a new value (texted)
+
+`from` is a zoomed view
+
+`target` is an original event (click, input, select, checked, and so on)
+
+All of them are available inside `transform` or `handle` methods.
 
 
 
