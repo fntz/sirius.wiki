@@ -1,6 +1,6 @@
 or **Materialization**
 
-Sirius has support of the next types of binding: 
+Sirius has the support of the next types of binding: 
 
 1. Model to View 
 2. View to Model
@@ -8,12 +8,12 @@ Sirius has support of the next types of binding:
 4. View to Function
 5. Model to Function
 
-Sirius provide a DSL for creating binding between two sides. Let's check each of them:
+Sirius provides a DSL for creating a binding between two sides. Let's check each of them:
 
 ### Model to View
 
-We want to reflect changes in a Model to some View. Usually after response from our server we want to do that.
-Of course sometimes values of our request to a server are not valid, and in this case we want to return validation errors also.
+We want to reflect changes in a Model to some View. Usually, after a response from our server, we want to do that.
+Of course, sometimes values of our request to a server are not valid, and in this case, we want to return validation errors also.
 
 ```coffee
 class MyModel extends Sirius.BaseModel
@@ -23,7 +23,7 @@ class MyModel extends Sirius.BaseModel
       length: min: 3, max: 10
 
 ```
-and our html-document
+and our HTML-document
 
 ```html
 <div id="model2view">
@@ -33,7 +33,7 @@ and our html-document
 
 ```
 
-okey with it
+Okay with it
 
 after that we should define our flow: how to map attributes in the Model to the View? For that goal, `Sirius` has the Materializer class, which describes all types of transformations: 
 
@@ -47,7 +47,49 @@ Sirius.Materializer.build(model, view)
   .run()                                      # run transformation    
 ```
 
-after that if we enter some not valid values as: "12" we will get: errors are: Required length in range [0..Infinity], given: 2". or valid value will be reflected if we put correct name.
+after that, if we enter some not valid values like "12" we will get: errors are: Required length in range [0..Infinity], given: 2". or valid value will be reflected if we put a correct name.
+
+Do you ask yourself what should I do if a model has a lot of validators? 
+
+That's easy:
+
+```coffee
+.field((b) -> b.errors.name.all)    # all validators for the attribute
+
+.field((b) -> b.errors.all)         # all validators for the model
+```
+  
+### View to Model
+
+Common flow: from input-form to a model, and then from the model to our server, right?
+
+Our model is still the same.
+
+```html
+<div id="view2model">
+ <input name="model-name" />
+</div>
+``` 
+
+and a materialization:
+
+```coffee
+Sirius.Materializer.build(view, model)
+  .field((v) -> v.zoom("input[name='model-name']"))          # from html-input
+  .to((b) -> b.name)                                         # to attribute name
+  .transform((changes) -> changes.text)                      # changes contain element, attribute, and changes see docs 
+  .run()
+```
+if I put value to the input, I will see in logs something like that:
+
+```
+DEBUG [MyModel]: [MyModel] set: 'name' to 'asd'
+```
+
+I made the materialization for the attribute, the same flow is possible for a validation.
+
+
+
 
 
 
