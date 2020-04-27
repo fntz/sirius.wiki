@@ -58,6 +58,23 @@ That's easy:
 
 .field((b) -> b.errors.all)         # all validators for the model
 ```
+
+if you want to change any attribute of a `view`, add class, to change `data-*` attribute, etc... use the `attribute` method:
+
+```coffee
+.field((b) -> b.name)
+.to('div')
+.attribute('class')
+``` 
+
+#### Change a default behavior (`swap`) 
+
+```coffee
+...
+.handle((zoomed_view, transformed_value) -> zoomed_view.render(transformed_value).append('class')) # add new value to the class attribute
+```
+
+
   
 ### View to Model
 
@@ -88,19 +105,33 @@ DEBUG [MyModel]: [MyModel] set: 'asd' to 'name'
 
 I made the materialization for the attribute, the same flow is possible for a validation.
 
+### View to View
+
+```html
+<div id="view2view-source">
+    <input name="model-name" />
+</div>
+
+<div id="view2view-mirror">
+    <div class="mirror"></div>
+</div>
+```
+
+and the materialization process:
+
+```coffee
+Sirius.Materializer.build(view1, view2)
+  .field((v) -> v.zoom("input[name='model-name']"))          # from the input
+  .to((v) -> v.zoom('.mirror'))                              # to the div.mirror
+  .transform((changes) -> changes.text)                      # from all changes we need only text-property  
+  .handle((zoomed_view, transformed) ->                       
+    zoomed_view.render(transformed).swap())                  #  zoomed_view = .mirror, tranformed is our text 
+.run()
+
+```
 
 
 
 
-
-
-
-
-
-
-
-
-   
- 
 
 
