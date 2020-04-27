@@ -37,7 +37,7 @@ Okay with it
 
 after that we should define our flow: how to map attributes in the Model to the View? For that goal, `Sirius` has the Materializer class, which describes all types of transformations: 
 
-```
+```coffee
 Sirius.Materializer.build(model, view)
   .field((b) -> b.name) # I can pass function with object which describes all attributes + all validators
     .to((v) -> v.zoom(".model-name")) # pass function or pass directly selector as: '.model-name' or a View: new Sirius.View(".model-name")
@@ -83,7 +83,7 @@ Sirius.Materializer.build(view, model)
 if I put value to the input, I will see in logs something like that:
 
 ```
-DEBUG [MyModel]: [MyModel] set: 'name' to 'asd'
+DEBUG [MyModel]: [MyModel] set: 'asd' to 'name'
 ```
 
 I made the materialization for the attribute, the same flow is possible for a validation.
